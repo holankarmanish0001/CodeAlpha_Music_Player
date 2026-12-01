@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR — Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <h2 class="logo">NOIR<span>.</span></h2>
+
+      <p class="menu-label">MENU</p>
+      <a class="menu-item active" href="#">⌂ &nbsp; Home</a>
+      <a class="menu-item" href="#playlist">♫ &nbsp; My Playlist</a>
+
+      <div class="sidebar-bottom">
+        <p>YOUR MUSIC</p>
+        <span>Made for music lovers.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <p class="small-label">YOUR PERSONAL MUSIC SPACE</p>
+          <h1>Good music. <span>Good mood.</span></h1>
+        </div>
+        <button id="chooseFolder" class="folder-btn">＋ Add Music Folder</button>
+        <input type="file" id="folderInput" webkitdirectory multiple accept="audio/*" hidden>
+      </header>
+
+      <section class="welcome-card">
+        <div>
+          <p class="small-label">NOW PLAYING</p>
+          <h2 id="heroTitle">Your music starts here.</h2>
+          <p id="heroArtist">Choose your songs folder to begin listening.</p>
+          <button id="heroPlay" class="play-btn">▶ Play Music</button>
+        </div>
+        <div class="music-art">♫</div>
+      </section>
+
+      <section class="playlist-section" id="playlist">
+        <div class="section-heading">
+          <div>
+            <p class="small-label">YOUR COLLECTION</p>
+            <h2>My Playlist</h2>
+          </div>
+          <span id="songCount">0 tracks</span>
+        </div>
+
+        <div class="track-list" id="trackList">
+          <div class="empty-state">
+            <div>♫</div>
+            <h3>No songs loaded yet</h3>
+            <p>Click "Add Music Folder" and select your songs folder.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="player">
+
+      <div class="current-track">
+        <div class="mini-art">♫</div>
+        <div>
+          <h4 id="currentTitle">No song selected</h4>
+          <p id="currentArtist">Add your music</p>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <div class="control-buttons">
+          <button id="prevBtn" aria-label="Previous song">⏮</button>
+          <button id="playBtn" class="main-play" aria-label="Play">▶</button>
+          <button id="nextBtn" aria-label="Next song">⏭</button>
+        </div>
+
+        <div class="progress-area">
+          <span id="currentTime">0:00</span>
+          <input type="range" id="progress" min="0" max="100" value="0">
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="volume-area">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+      </div>
+
+    </footer>
+
+    <audio id="audio"></audio>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
